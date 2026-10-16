@@ -3,6 +3,13 @@
 All notable changes to this skill are documented here. Format follows a reverse-chronological
 (newer on top) list per release. Version is bumped per SemVer on every user-facing change.
 
+## [1.5.2] — 2026-10-17 (Tianxi AI 提交上架)
+- **Tianxi (天禧 AI) 技能广场提交成功**：已通过 `lenovoskill push` 上传 `dist/skill-inventory-1.5.2-tianxi.zip`，
+  `appId: 202610170048365362`，进入审核队列（约 5 个工作日）。
+- **SKILL.md frontmatter `description` 精简**：原 1390 字符超出天禧服务端 1024 上限导致首推校验失败，
+  精简至 893 字符（双语摘要保留核心能力与只读/授权写声明），重新打包后通过。
+- 配套私有 `.skill-config.json`（git-ignored）已就绪；`push.js` 临时 patch 已重装回滚，无残留。
+
 ## [1.5.2] — 2026-10-14
 
 ### Tianxi (天禧 AI) publish-readiness remediation (P0–P2)
