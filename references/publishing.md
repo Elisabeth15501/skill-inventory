@@ -35,7 +35,7 @@ skillhub publish "$PUB_TMP" --version X.Y.Z --changelog "..." --json
 # ⚠️ 钉版本，不用 @latest（未钉版=发布链路里执行未审远程代码，SkillSpector Rp1 会抓）。
 #    升级前先 `npm view clawhub version` 核对目标版本再手动改。
 npx clawhub@0.23.3 skill publish . \
-  --slug agent-skill-inventory --name "技能盘点与效能体检" --version X.Y.Z \
+  --slug agent-skill-inventory --name "技能盘点+健康体检" --version X.Y.Z \
   --topics "..." --source-repo Elisabeth15501/skill-inventory \
   --source-commit "$(git rev-parse HEAD)" --changelog "..."
 # 成功后 npx clawhub@0.23.3 inspect agent-skill-inventory 看 Moderate 是否 CLEAN

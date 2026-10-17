@@ -9,6 +9,9 @@ All notable changes to this skill are documented here. Format follows a reverse-
 - **SKILL.md frontmatter `description` 精简**：原 1390 字符超出天禧服务端 1024 上限导致首推校验失败，
   精简至 893 字符（双语摘要保留核心能力与只读/授权写声明），重新打包后通过。
 - 配套私有 `.skill-config.json`（git-ignored）已就绪；`push.js` 临时 patch 已重装回滚，无残留。
+- **ClawHub / SkillHub display name 对齐**：两平台展示名统一为「技能盘点+健康体检」。
+  SkillHub 来源 = SKILL.md / SKILL.en.md 的 `displayName`；ClawHub 来源 = `references/publishing.md`
+  发布命令的 `--name` 参数（均改为 `技能盘点+健康体检`）。仓库版本号维持 1.5.2 未升版。
 
 ## [1.5.2] — 2026-10-14
 
