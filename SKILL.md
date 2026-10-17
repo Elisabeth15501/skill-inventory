@@ -8,7 +8,7 @@ description: >-
   办公型 Agent 技能库盘点与效能体检。扫描任意技能目录，统计数量/体积/上下文 token 占用，识别重复技能，按「在用/受保护/可关闭/需人工确认」四档给出建议；反向依赖扫描锁定被自动化/Hook/插件引用的技能。默认只读，两处写路径均需授权：`--overrides --apply --yes`（缺 --yes 仅预览）与 `--set-lang`（写语言偏好）。无网络、无子进程。
 tags: [skill-management, efficiency, token-optimization, inventory, devops]
 author: Elisabeth15501
-version: 1.5.2
+version: 1.5.3
 allowed-tools: Bash(python scripts/skill_inventory.py:*), Read, Glob, Grep, Write(~/.workbuddy/settings.json), Edit(~/.workbuddy/settings.json), Write(~/.workbuddy/skill-inventory.json), Edit(~/.workbuddy/skill-inventory.json)
 metadata:
   openclaw:

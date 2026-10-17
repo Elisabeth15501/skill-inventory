@@ -2,7 +2,7 @@
 name: skill-inventory
 slug: skill-inventory
 displayName: 技能盘点+健康体检 · Skill Inventory & Health Check
-version: 1.5.2
+version: 1.5.3
 ---
 
 # skill-inventory · Skill inventory & health check for office agents (English version)

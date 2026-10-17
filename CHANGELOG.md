@@ -3,6 +3,14 @@
 All notable changes to this skill are documented here. Format follows a reverse-chronological
 (newer on top) list per release. Version is bumped per SemVer on every user-facing change.
 
+## [1.5.3] — 2026-10-17 (Display name 双平台同步)
+- **ClawHub / SkillHub display name 正式同步**：两平台线上展示名统一为
+  「技能盘点+健康体检 · Skill Inventory & Health Check」（与 `SKILL.md` / `SKILL.en.md` 的
+  `displayName` 完全一致）。
+- SkillHub 来源 = `SKILL.md` frontmatter `displayName`（发布干净副本自动读取）；
+  ClawHub 来源 = `references/publishing.md` 发布命令的 `--name` 参数。
+- 升版 1.5.2 → 1.5.3（线上 display name 不可原地改，必须各发一版；ClawHub 此前线上停在 v1.4.0）。
+
 ## [1.5.2] — 2026-10-17 (Tianxi AI 提交上架)
 - **Tianxi (天禧 AI) 技能广场提交成功**：已通过 `lenovoskill push` 上传 `dist/skill-inventory-1.5.2-tianxi.zip`，
   `appId: 202610170048365362`，进入审核队列（约 5 个工作日）。
