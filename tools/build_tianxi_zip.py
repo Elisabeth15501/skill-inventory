@@ -24,7 +24,18 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 OUT_DIR = REPO / "dist"
-PKG_NAME = "skill-inventory-1.5.2-tianxi.zip"
+
+
+def _version_from_skill_md() -> str:
+    """Read `version` from SKILL.md frontmatter so the package name never drifts."""
+    text = (REPO / "SKILL.md").read_text(encoding="utf-8")
+    m = re.search(r"(?m)^version:\s*([0-9][0-9A-Za-z.\-]*)", text)
+    if not m:
+        raise SystemExit("[FATAL] cannot find `version:` in SKILL.md frontmatter")
+    return m.group(1)
+
+
+PKG_NAME = f"skill-inventory-{_version_from_skill_md()}-tianxi.zip"
 
 # --- white-list: only these repo paths enter the zip (relative to REPO) ---
 WHITELIST = [
@@ -95,6 +106,20 @@ def scan(zippath: Path) -> list[str]:
                 for kw in RISK_KEYWORDS:
                     if kw in data:
                         problems.append(f"{n}: contains risk keyword '{kw}'")
+        # Tianxi server hard-check: SKILL.md frontmatter description <= 1024 chars.
+        skill = zf.read("SKILL.md").decode("utf-8", "replace") if "SKILL.md" in names else ""
+        dm = re.search(r"(?s)^---\s*\n(.*?)\n---", skill)
+        if not dm:
+            problems.append("SKILL.md frontmatter not found/not parseable")
+        else:
+            fm = dm.group(1)
+            desc = re.search(r"(?m)^description:\s*(.+?)(?=\n[A-Za-z_-]+:|\Z)", fm, re.S)
+            if desc:
+                value = desc.group(1).strip().strip('"\'')
+                if len(value) > 1024:
+                    problems.append(
+                        f"SKILL.md description is {len(value)} chars (>1024, Tianxi rejects)"
+                    )
     return problems
 
 

@@ -10,6 +10,10 @@ All notable changes to this skill are documented here. Format follows a reverse-
 - SkillHub 来源 = `SKILL.md` frontmatter `displayName`（发布干净副本自动读取）；
   ClawHub 来源 = `references/publishing.md` 发布命令的 `--name` 参数。
 - 升版 1.5.2 → 1.5.3（线上 display name 不可原地改，必须各发一版；ClawHub 此前线上停在 v1.4.0）。
+- **天禧 AI 技能广场提交（v1.5.3）**：`lenovoskill push dist/skill-inventory-1.5.3-tianxi.zip`，
+  `appId: 202610170048365362`（与 v1.5.2 同一条目，属升版更新而非新建），进入审核队列。
+  - 打包脚本改进：包名从 SKILL.md frontmatter 的 `version` 自动读取（不再硬编码），scan 增加
+    `description <= 1024` 硬校验（实测 893 字符通过）。
 
 ## [1.5.2] — 2026-10-17 (Tianxi AI 提交上架)
 - **Tianxi (天禧 AI) 技能广场提交成功**：已通过 `lenovoskill push` 上传 `dist/skill-inventory-1.5.2-tianxi.zip`，
